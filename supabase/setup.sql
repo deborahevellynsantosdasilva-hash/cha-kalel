@@ -27,3 +27,9 @@ drop policy if exists "master apaga" on public.recados;
 create policy "master apaga" on public.recados
   for delete to authenticated
   using ((auth.jwt() ->> 'email') = 'SEU-EMAIL@EXEMPLO.COM');
+
+-- Permissões de acesso pela API (necessárias quando o projeto foi criado sem "acesso automático a novas tabelas").
+-- Mesmo com essas permissões, as regras de linha acima continuam valendo.
+grant usage on schema public to anon, authenticated;
+grant insert on public.recados to anon, authenticated;
+grant select, delete on public.recados to authenticated;

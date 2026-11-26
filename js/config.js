@@ -5,6 +5,6 @@ window.KALEL = {
 
   // Banco de dados dos recados (Supabase). Veja o passo a passo em COMO-PUBLICAR.md.
   // A chave "publishable"/"anon" é pública por natureza: a segurança vem das regras do banco (supabase/setup.sql).
-  supabaseUrl: "COLE_AQUI_A_URL_DO_PROJETO",
-  supabaseKey: "COLE_AQUI_A_CHAVE_PUBLICA"
+  supabaseUrl: "https://biliyfbveqwhctcmnrvx.supabase.co",
+  supabaseKey: "sb_publishable_MBEfYuJ_alzgkLs9adz1Lw_JCXVfJ0c"
 };
