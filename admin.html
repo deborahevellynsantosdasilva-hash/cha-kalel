@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Painel do Kalel</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .wrap { max-width: 860px; margin: 0 auto; padding: 28px 16px 60px; }
+    .panel { padding: 22px; }
+    .login { max-width: 420px; margin: 40px auto 0; }
+    .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .bar .btn { font-size: .9rem; padding: 5px 16px; box-shadow: 0 3px 0 var(--navy); }
+    .tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 18px; }
+    .tools input { max-width: 260px; padding: 7px 12px; }
+    .resumo { font-weight: 700; color: var(--navy); }
+    .pessoa { border: 3px solid var(--navy); border-radius: 20px; margin-bottom: 14px; overflow: hidden; background: #fff; }
+    .pessoa > header { display: flex; justify-content: space-between; gap: 8px; padding: 10px 16px; background: var(--pink); border-bottom: 3px solid var(--navy); font-family: var(--font-display); font-weight: 600; color: var(--navy); }
+    .pessoa:nth-of-type(3n+2) > header { background: var(--butter); }
+    .pessoa:nth-of-type(3n) > header { background: var(--mint); }
+    .pessoa ul { list-style: none; margin: 0; padding: 8px 16px; }
+    .pessoa li { padding: 10px 0; border-top: 2px dashed #d5dcf0; color: var(--navy); }
+    .pessoa li:first-child { border-top: 0; }
+    .pessoa .msg { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .pessoa .meta { display: flex; gap: 12px; font-size: .8rem; color: var(--ink-soft); margin-top: 2px; }
+    .pessoa .del { border: 0; background: none; padding: 0; font: inherit; font-size: .8rem; color: var(--red); text-decoration: underline; cursor: pointer; }
+    .erro { color: var(--red); min-height: 1.4em; margin: 8px 0 0; }
+    .vazio { text-align: center; padding: 30px 10px; color: var(--ink); }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+  <main class="wrap">
+    <h1 style="font-size:clamp(1.8rem,5vw,2.6rem);margin-bottom:18px">Painel do Kalel ♡</h1>
+
+    <section class="card panel login" id="login">
+      <h2 style="font-size:1.5rem">Entrar</h2>
+      <form id="fLogin">
+        <label for="email">E-mail <input id="email" type="email" autocomplete="username" required></label>
+        <label for="senha">Senha <input id="senha" type="password" autocomplete="current-password" required></label>
+        <button class="btn send" type="submit">Entrar</button>
+      </form>
+      <p class="erro" id="erroLogin" role="alert"></p>
+    </section>
+
+    <section class="card panel" id="painel" hidden>
+      <div class="bar">
+        <span class="resumo" id="resumo"></span>
+        <span style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" id="csv" type="button">Baixar planilha (CSV)</button>
+          <button class="btn" id="sair" type="button">Sair</button>
+        </span>
+      </div>
+      <div class="tools">
+        <input id="busca" type="search" placeholder="Buscar por nome ou texto...">
+        <button class="btn" id="atualizar" type="button">Atualizar</button>
+      </div>
+      <p class="erro" id="erroLista" role="alert"></p>
+      <div id="pessoas"></div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

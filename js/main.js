@@ -1,0 +1,85 @@
+(function () {
+  "use strict";
+  var $ = function (s) { return document.querySelector(s); };
+  var cfg = window.KALEL || {};
+
+  /* ---------- contagem regressiva ---------- */
+  var box = $("#contagem");
+  var alvo = cfg.data ? new Date(cfg.data.ano, cfg.data.mes - 1, cfg.data.dia, 0, 0, 0) : null;
+  var fimDoDia = alvo ? new Date(alvo.getFullYear(), alvo.getMonth(), alvo.getDate() + 1) : null;
+  function pad(n) { return String(n).padStart(2, "0"); }
+
+  function tick() {
+    if (!alvo) { box.hidden = true; return true; }
+    var agora = new Date();
+    if (agora >= fimDoDia) {
+      box.classList.add("done");
+      $("#contagem-titulo").textContent = "O super bebê já tem festa para lembrar ♡";
+      return true;
+    }
+    if (agora >= alvo) {
+      box.classList.add("done");
+      $("#contagem-titulo").textContent = "É hoje! Vamos celebrar o Kalel ♡";
+      return false;
+    }
+    box.classList.remove("done");
+    $("#contagem-titulo").textContent = "Faltam";
+    var s = Math.floor((alvo - agora) / 1000);
+    $("#c-dias").textContent = Math.floor(s / 86400);
+    $("#c-horas").textContent = pad(Math.floor(s % 86400 / 3600));
+    $("#c-min").textContent = pad(Math.floor(s % 3600 / 60));
+    $("#c-seg").textContent = pad(s % 60);
+    return false;
+  }
+  if (!tick()) {
+    var timer = setInterval(function () { if (tick()) clearInterval(timer); }, 1000);
+  }
+
+  /* ---------- destaque do menu conforme a rolagem ---------- */
+  var links = Array.prototype.slice.call(document.querySelectorAll(".menu a"));
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id); });
+      });
+    }, { rootMargin: "-35% 0px -55% 0px" });
+    links.forEach(function (a) {
+      var sec = document.querySelector(a.getAttribute("href"));
+      if (sec) io.observe(sec);
+    });
+  }
+
+  /* ---------- recados (enviados ao banco; só o master lê) ---------- */
+  var form = $("#form"), status = $("#status"), btn = $("#enviar");
+  function configurado() { return cfg.supabaseUrl && cfg.supabaseKey && cfg.supabaseUrl.indexOf("COLE_") < 0; }
+
+  form.addEventListener("submit", async function (ev) {
+    ev.preventDefault();
+    var nome = $("#nome").value.trim(), texto = $("#texto").value.trim();
+    if (!nome || !texto) { status.textContent = "Preencha o nome e o recado."; return; }
+    // campo-isca: robôs preenchem, pessoas não
+    if (form.elements.site && form.elements.site.value) { status.textContent = "Recado enviado ♡"; form.reset(); return; }
+    if (!configurado()) { status.textContent = "Os recados ainda não foram ativados neste site."; return; }
+    var ultimo = 0;
+    try { ultimo = Number(localStorage.getItem("kalel-ultimo-envio") || 0); } catch (e) {}
+    if (Date.now() - ultimo < 15000) { status.textContent = "Aguarde alguns segundos antes de enviar outro recado."; return; }
+
+    btn.disabled = true;
+    status.textContent = "Enviando...";
+    try {
+      var r = await fetch(cfg.supabaseUrl.replace(/\/$/, "") + "/rest/v1/recados", {
+        method: "POST",
+        headers: { "apikey": cfg.supabaseKey, "Content-Type": "application/json", "Prefer": "return=minimal" },
+        body: JSON.stringify({ nome: nome, texto: texto })
+      });
+      if (!r.ok) throw new Error(r.status);
+      try { localStorage.setItem("kalel-ultimo-envio", String(Date.now())); } catch (e) {}
+      form.reset();
+      status.textContent = "Recado enviado! O Kalel vai receber com muito carinho ♡";
+    } catch (e) {
+      status.textContent = "Não foi possível enviar agora. Tente de novo em instantes.";
+    }
+    btn.disabled = false;
+  });
+})();
