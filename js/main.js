@@ -55,6 +55,22 @@
     });
   }
 
+  /* ---------- copiar chave pix ---------- */
+  var pixBtn = $("#pix-copiar");
+  if (pixBtn) {
+    pixBtn.addEventListener("click", async function () {
+      var chave = $("#pix-chave").textContent.trim(), msg = $("#pix-status");
+      try {
+        await navigator.clipboard.writeText(chave);
+        msg.textContent = "Chave copiada! Agora é só colar no app do seu banco ♡";
+      } catch (e) {
+        var r = document.createRange(); r.selectNodeContents($("#pix-chave"));
+        var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+        msg.textContent = "Selecionei a chave. Copie com Ctrl+C, ou toque e segure no celular.";
+      }
+    });
+  }
+
   /* ---------- recados (enviados ao banco; só o master lê) ---------- */
   var form = $("#form"), status = $("#status"), btn = $("#enviar");
   function configurado() { return cfg.supabaseUrl && cfg.supabaseKey && cfg.supabaseUrl.indexOf("COLE_") < 0; }

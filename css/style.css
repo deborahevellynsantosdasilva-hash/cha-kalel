@@ -189,3 +189,12 @@ input:focus, textarea:focus { outline: none; box-shadow: 0 0 0 4px var(--sky-2);
 
 /* campo-isca anti-robô (invisível para pessoas) */
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+/* pix */
+.pix { margin-top: 22px; padding: 14px 16px 12px; border: 3px dashed var(--navy); border-radius: 20px; background: #f3faff; }
+.pix p { margin: 4px 0 12px; color: var(--navy); }
+.pix-chave { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; background: var(--paper); border: 2px solid var(--navy); border-radius: 16px; padding: 8px 12px; }
+.pix-chave small { display: block; font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-soft); line-height: 1.2; }
+.pix-chave b { color: var(--navy); overflow-wrap: anywhere; }
+.pix-chave .btn { font-size: .9rem; padding: 5px 16px; background: var(--mint); box-shadow: 0 3px 0 var(--navy); }
+.pix .status { margin: 8px 0 0; min-height: 1.3em; }
