@@ -5,8 +5,13 @@
 
   /* ---------- contagem regressiva ---------- */
   var box = $("#contagem");
-  var alvo = cfg.data ? new Date(cfg.data.ano, cfg.data.mes - 1, cfg.data.dia, 0, 0, 0) : null;
-  var fimDoDia = alvo ? new Date(alvo.getFullYear(), alvo.getMonth(), alvo.getDate() + 1) : null;
+  function hm(txt, padrao) {
+    var p = String(txt || padrao).split(":");
+    return [Number(p[0]) || 0, Number(p[1]) || 0];
+  }
+  var d = cfg.data, ini = hm(d && d.inicio, "00:00"), fim = hm(d && d.fim, "23:59");
+  var alvo = d ? new Date(d.ano, d.mes - 1, d.dia, ini[0], ini[1], 0) : null;
+  var fimDoDia = d ? new Date(d.ano, d.mes - 1, d.dia, fim[0], fim[1], 0) : null;
   function pad(n) { return String(n).padStart(2, "0"); }
 
   function tick() {
@@ -19,7 +24,7 @@
     }
     if (agora >= alvo) {
       box.classList.add("done");
-      $("#contagem-titulo").textContent = "É hoje! Vamos celebrar o Kalel ♡";
+      $("#contagem-titulo").textContent = "A festa do Kalel está acontecendo! ♡";
       return false;
     }
     box.classList.remove("done");
