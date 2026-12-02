@@ -1,0 +1,21 @@
+name: Manter banco ativo
+
+# O plano gratuito do Supabase pausa projetos sem uso por cerca de 1 semana.
+# Esta rotina acessa o banco a cada 3 dias para evitar isso.
+on:
+  schedule:
+    - cron: "17 9 */3 * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Acessar o banco
+        run: |
+          code=$(curl -s -o /dev/null -w "%{http_code}" -X POST \
+            "https://ussthburyieriuwduffn.supabase.co/rest/v1/rpc/ping" \
+            -H "apikey: sb_publishable_XRBUrn23jg4Z9_DeBtvKoQ_MrSojaI5" \
+            -H "Content-Type: application/json" -d '{}')
+          echo "Resposta do banco: HTTP $code"
+          test "$code" = "200"
